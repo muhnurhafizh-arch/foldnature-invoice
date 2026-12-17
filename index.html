@@ -6,15 +6,40 @@
   <title>FOLDNATURE.CO — Aplikasi Invoice Otomatis &amp; Price List Sewa Camping</title>
   <meta name="description" content="Aplikasi invoice otomatis, daftar harga paket bundling hemat, sewa ecer, dan syarat ketentuan resmi FOLDNATURE.CO." />
   <link rel="manifest" href="./manifest.webmanifest" />
-  <meta name="theme-color" content="#375742" />
+  <meta id="meta-theme-color" name="theme-color" content="#0d1310" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="FOLDNATURE" />
-  <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
   <link rel="icon" type="image/png" href="./favicon.png" />
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
-    :root {
+    :root, :root[data-theme="dark"] {
+      color-scheme: dark;
+      --background: #0d1310;
+      --content: #1a241f;
+      --card: #141c18;
+      --card-border: #25342c;
+      --border: #28382f;
+      --foreground: #e8f0eb;
+      --muted-foreground: #96aba0;
+      --placeholder: #62786c;
+      --primary: #375742;
+      --primary-foreground: #fffbd6;
+      --badge-bg: #1f3327;
+      --badge-text: #d8f3dc;
+      --badge-border: #375742;
+      --accent-text: #7fd19e;
+      --accent-amber: #fbbf24;
+      --banner-bg: #17241d;
+      --banner-border: #2c4336;
+      --banner-title: #f3f7f4;
+      --banner-sub: #a9bfb3;
+      --warn-bg: rgba(245, 158, 11, 0.14);
+      --warn-text: #fcd34d;
+    }
+    :root[data-theme="light"] {
+      color-scheme: light;
       --background: #f4f6f4;
       --content: #f8faf8;
       --card: #ffffff;
@@ -25,6 +50,17 @@
       --placeholder: #8ca095;
       --primary: #375742;
       --primary-foreground: #fffbd6;
+      --badge-bg: #fffbd6;
+      --badge-text: #375742;
+      --badge-border: rgba(55, 87, 66, 0.3);
+      --accent-text: #2d6a4f;
+      --accent-amber: #d97706;
+      --banner-bg: #fffbd6;
+      --banner-border: rgba(55, 87, 66, 0.35);
+      --banner-title: #243b2c;
+      --banner-sub: #4a6754;
+      --warn-bg: rgba(217, 119, 6, 0.12);
+      --warn-text: #b45309;
     }
     * { box-sizing: border-box; }
     body {
@@ -47,8 +83,8 @@
     }
     .input-field:focus {
       outline: none;
-      border-color: #375742;
-      box-shadow: 0 0 0 2px rgba(55, 87, 66, 0.24);
+      border-color: var(--accent-text);
+      box-shadow: 0 0 0 2px rgba(127, 209, 158, 0.22);
     }
     .input-field::placeholder {
       color: var(--placeholder);
@@ -88,7 +124,7 @@
       right: 0;
       bottom: -1px;
       height: 2px;
-      background-color: #375742;
+      background-color: var(--accent-text);
       border-radius: 2px 2px 0 0;
     }
 
@@ -164,13 +200,16 @@
         <div class="min-w-0">
           <div class="flex items-center gap-2 flex-wrap">
             <h1 id="header-brand-name" class="text-lg sm:text-xl font-bold tracking-tight truncate">FOLDNATURE</h1>
-            <span class="text-xs px-2 py-0.5 rounded-full font-medium" style="background-color:#fffbd6; color:#375742; border:1px solid rgba(55,87,66,0.28);">Invoice &amp; Price List</span>
+            <span class="text-xs px-2 py-0.5 rounded-full font-medium" style="background-color:var(--badge-bg); color:var(--badge-text); border:1px solid var(--badge-border);">Invoice &amp; Price List</span>
           </div>
           <p id="header-brand-tagline" class="text-xs text-[var(--muted-foreground)] truncate">Your Portable Comfort in the Wild — Persewaan Kursi Lipat &amp; Alat Camping</p>
         </div>
       </div>
 
       <div class="flex items-center gap-2 flex-wrap">
+        <button id="btn-toggle-theme" type="button" class="btn-subtle px-2.5 py-2 rounded-lg text-xs font-medium inline-flex items-center gap-1.5 cursor-pointer" title="Ganti tema Gelap / Terang">
+          <span id="theme-toggle-label">☀️ Terang</span>
+        </button>
         <button id="btn-install-pwa" type="button" class="hidden btn-subtle px-3 py-2 rounded-lg text-xs font-medium inline-flex items-center gap-1.5 cursor-pointer">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
           Pasang di HP
@@ -283,7 +322,7 @@
           <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-3">
             <div class="flex items-center justify-between gap-2 flex-wrap">
               <h2 class="text-sm font-semibold">2. Jadwal &amp; Durasi Sewa (Per 24 Jam)</h2>
-              <span id="duration-pill" class="text-xs font-semibold px-2.5 py-1 rounded-full tabular-nums" style="background-color:#fffbd6; color:#375742; border:1px solid rgba(55,87,66,0.28);">1 Hari (24 Jam)</span>
+              <span id="duration-pill" class="text-xs font-semibold px-2.5 py-1 rounded-full tabular-nums" style="background-color:var(--badge-bg); color:var(--badge-text); border:1px solid var(--badge-border);">1 Hari (24 Jam)</span>
             </div>
 
             <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
@@ -443,12 +482,14 @@
     <!-- ========================================================== -->
     <section id="view-pricelist" class="no-print hidden space-y-5">
       <!-- Header Banner -->
-      <div class="rounded-xl p-4 sm:p-5 flex flex-col md:flex-row md:items-center justify-between gap-4" style="background-color:#fffbd6; color:#375742; border:1px solid rgba(55,87,66,0.35);">
+      <div class="rounded-xl p-4 sm:p-5 flex flex-col md:flex-row md:items-center justify-between gap-4" style="background-color:var(--banner-bg); border:1px solid var(--banner-border);">
         <div class="flex items-center gap-3.5 min-w-0">
-          <img id="pl-logo-img" alt="Logo FOLDNATURE" class="h-14 sm:h-16 w-auto object-contain shrink-0" />
+          <div class="w-16 h-14 rounded-xl p-1 flex items-center justify-center shrink-0 overflow-hidden" style="background-color:#fffbd6; border:1px solid rgba(55,87,66,0.35);">
+            <img id="pl-logo-img" alt="Logo FOLDNATURE" class="w-full h-full object-contain" />
+          </div>
           <div class="min-w-0">
-            <h2 class="text-base sm:text-lg font-bold tracking-tight" style="color:#243b2c;">Price List Resmi &amp; Syarat Ketentuan Sewa</h2>
-            <p class="text-xs mt-0.5" style="color:#4a6754;">Semua tarif sewa berlaku per <strong>24 Jam</strong> sejak waktu pengambilan barang. Klik tombol <strong>+ Masukkan ke Invoice</strong> pada paket atau alat untuk langsung menagih pelanggan.</p>
+            <h2 class="text-base sm:text-lg font-bold tracking-tight" style="color:var(--banner-title);">Price List Resmi &amp; Syarat Ketentuan Sewa</h2>
+            <p class="text-xs mt-0.5" style="color:var(--banner-sub);">Semua tarif sewa berlaku per <strong>24 Jam</strong> sejak waktu pengambilan barang. Klik tombol <strong>+ Masukkan ke Invoice</strong> pada paket atau alat untuk langsung menagih pelanggan.</p>
           </div>
         </div>
         <div class="flex flex-wrap items-center gap-2 shrink-0">
@@ -474,7 +515,7 @@
             <h3 class="text-sm sm:text-base font-bold">Paket Bundling / Paket Hemat</h3>
             <p class="text-xs text-[var(--muted-foreground)]">Pilihan paket lengkap lebih hemat — durasi sewa 24 jam</p>
           </div>
-          <span class="text-xs font-medium px-2.5 py-0.5 rounded-full" style="background-color:#fffbd6; color:#375742; border:1px solid rgba(55,87,66,0.28);">Tarif / 24 Jam</span>
+          <span class="text-xs font-medium px-2.5 py-0.5 rounded-full" style="background-color:var(--badge-bg); color:var(--badge-text); border:1px solid var(--badge-border);">Tarif / 24 Jam</span>
         </div>
         <div id="pl-bundling-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5"></div>
       </div>
@@ -519,22 +560,22 @@
         <!-- Highlight Summary Cards -->
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
           <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-1">
-            <div class="text-xs font-bold uppercase tracking-wide" style="color:#375742;">Durasi Sewa</div>
+            <div class="text-xs font-bold uppercase tracking-wide" style="color:var(--accent-text);">Durasi Sewa</div>
             <div class="text-sm font-bold">24 Jam</div>
             <p class="text-xs text-[var(--muted-foreground)]">Dihitung sejak waktu pengambilan barang.</p>
           </div>
           <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-1">
-            <div class="text-xs font-bold uppercase tracking-wide" style="color:#375742;">Denda Terlambat</div>
+            <div class="text-xs font-bold uppercase tracking-wide" style="color:var(--accent-text);">Denda Terlambat</div>
             <div class="text-sm font-bold">Rp 3.000 / Jam</div>
             <p class="text-xs text-[var(--muted-foreground)]">Toleransi keterlambatan 30 menit.</p>
           </div>
           <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-1">
-            <div class="text-xs font-bold uppercase tracking-wide" style="color:#375742;">Jaminan Wajib</div>
+            <div class="text-xs font-bold uppercase tracking-wide" style="color:var(--accent-text);">Jaminan Wajib</div>
             <div class="text-sm font-bold">Min. 1 ID Asli Aktif</div>
             <p class="text-xs text-[var(--muted-foreground)]">KTP / SIM / Kartu Pelajar / KTA asli.</p>
           </div>
           <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-1">
-            <div class="text-xs font-bold uppercase tracking-wide" style="color:#375742;">Home Store &amp; COD</div>
+            <div class="text-xs font-bold uppercase tracking-wide" style="color:var(--accent-text);">Home Store &amp; COD</div>
             <div class="text-sm font-bold">COD Maks. 10 km</div>
             <p class="text-xs text-[var(--muted-foreground)]">Khusus weekday ≥ 18.00 WIB; &gt;10 km + ongkir.</p>
           </div>
@@ -563,11 +604,11 @@
         </div>
         <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4">
           <div class="text-xs text-[var(--muted-foreground)]">Uang Masuk</div>
-          <div id="stat-total-paid" class="text-xl font-bold mt-1 tabular-nums" style="color:#2d6a4f;">Rp 0</div>
+          <div id="stat-total-paid" class="text-xl font-bold mt-1 tabular-nums" style="color:var(--accent-text);">Rp 0</div>
         </div>
         <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4">
           <div class="text-xs text-[var(--muted-foreground)]">Sisa Piutang</div>
-          <div id="stat-total-due" class="text-xl font-bold mt-1 tabular-nums" style="color:#d97706;">Rp 0</div>
+          <div id="stat-total-due" class="text-xl font-bold mt-1 tabular-nums" style="color:var(--accent-amber);">Rp 0</div>
         </div>
       </div>
 
@@ -1385,19 +1426,19 @@
               <div class="space-y-2.5">
                 <div class="flex items-start justify-between gap-2">
                   <h4 class="text-sm font-bold leading-snug">${escHtml(pkg.name)}</h4>
-                  <span class="text-xs font-bold px-2.5 py-1 rounded-lg shrink-0 tabular-nums" style="background-color:#fffbd6; color:#375742; border:1px solid rgba(55,87,66,0.3);">
+                  <span class="text-xs font-bold px-2.5 py-1 rounded-lg shrink-0 tabular-nums" style="background-color:var(--badge-bg); color:var(--badge-text); border:1px solid var(--badge-border);">
                     ${formatRp(pkg.price)}
                   </span>
                 </div>
                 <ul class="space-y-1.5 text-xs text-[var(--muted-foreground)]">
                   ${bullets.map(b => `
                     <li class="flex items-start gap-1.5">
-                      <span class="font-bold shrink-0" style="color:#375742;">✓</span>
+                      <span class="font-bold shrink-0" style="color:var(--accent-text);">✓</span>
                       <span>${escHtml(b)}</span>
                     </li>
                   `).join('')}
                 </ul>
-                ${hasNoGas ? `<div class="text-xs px-2 py-1 rounded-md" style="background-color:rgba(217,119,6,0.12); color:#b45309;">Info: Gas Portable (Segel) tersedia Rp 22.000 (Beli)</div>` : ''}
+                ${hasNoGas ? `<div class="text-xs px-2 py-1 rounded-md" style="background-color:var(--warn-bg); color:var(--warn-text);">Info: Gas Portable (Segel) tersedia Rp 22.000 (Beli)</div>` : ''}
               </div>
               <button type="button" data-pl-add="${escHtml(pkg.id)}" class="btn-brand w-full py-2 rounded-lg text-xs font-semibold cursor-pointer">
                 + Masukkan ke Invoice
@@ -2769,6 +2810,26 @@
         renderPreview();
         showToast('Pengaturan bisnis disimpan');
       });
+
+      // Theme Toggle (Default: Dark for comfortable mobile viewing)
+      const THEME_KEY = 'foldnature_theme_v1';
+      function applyTheme(mode) {
+        const m = mode === 'light' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', m);
+        const meta = $('meta-theme-color');
+        if (meta) meta.setAttribute('content', m === 'dark' ? '#0d1310' : '#f4f6f4');
+        const lbl = $('theme-toggle-label');
+        if (lbl) lbl.textContent = m === 'dark' ? '☀️ Terang' : '🌙 Gelap';
+        try { localStorage.setItem(THEME_KEY, m); } catch (_) {}
+      }
+      applyTheme((() => { try { return localStorage.getItem(THEME_KEY) || 'dark'; } catch (_) { return 'dark'; } })());
+      const themeBtn = $('btn-toggle-theme');
+      if (themeBtn) {
+        themeBtn.addEventListener('click', () => {
+          const cur = document.documentElement.getAttribute('data-theme') || 'dark';
+          applyTheme(cur === 'dark' ? 'light' : 'dark');
+        });
+      }
 
       // PWA Service Worker & Install Prompt
       let deferredInstallPrompt = null;

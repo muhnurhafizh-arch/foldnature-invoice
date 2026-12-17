@@ -1,11 +1,11 @@
-const CACHE_NAME = 'foldnature-invoice-v2';
+const CACHE_NAME = 'foldnature-invoice-v3';
 const APP_SHELL = [
   './',
   './index.html',
   './manifest.webmanifest',
   './favicon.png',
-  './icons/-192.png',
-  './icons/-512.png',
+  './icon-192.png',
+  './icon-512.png',
   './apple-touch-icon.png'
 ];
 
